@@ -231,7 +231,7 @@
             createdAt: existing?.createdAt || now,
             modifiedAt: now,
         };
-        return putOne('experiments', record);
+        const saved = await putOne('experiments', record); publishMetricsSummary(); return saved;
     }
 
     async function deleteExperiment(id) {
@@ -293,7 +293,7 @@
             createdAt: run.createdAt || now,
             modifiedAt: now,
         };
-        return putOne('runs', record);
+        const savedRun = await putOne('runs', record); publishMetricsSummary(); return savedRun;
     }
 
     async function deleteRun(id) {
