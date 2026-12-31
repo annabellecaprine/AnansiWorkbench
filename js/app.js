@@ -284,7 +284,7 @@
 
     async function boot() {
         try {
-            await WorkbenchDB.initDB();
+            await WorkbenchDB.initDB(); WorkbenchDB.publishMetricsSummary?.();
             console.log('[Workbench] Database ready.');
         } catch (err) {
             console.error('[Workbench] DB init failed:', err);

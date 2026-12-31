@@ -262,6 +262,23 @@
         return getOne('runs', id);
     }
 
+
+    /* Metrics summary receipt (Phase 9): boilerplate envelope, receipts only.
+       Counts only — model credentials never leave Workbench. */
+    async function publishMetricsSummary() {
+        try {
+            const [experiments, runs, responses, records] = await Promise.all([
+                getAll('experiments'), getAll('runs'), getAll('responses'), getAll('records')]);
+            const unresolved = runs.filter(r => r.status && !['complete','completed','done'].includes(String(r.status).toLowerCase()));
+            localStorage.setItem('anansi-metrics-summary-workbench', JSON.stringify({
+                tool: 'workbench', generatedAt: new Date().toISOString(), sourceVersion: 'workbench-db',
+                counts: { experiments: experiments.length, runs: runs.length,
+                    responses: responses.length, records: records.length,
+                    unresolvedRuns: unresolved.length },
+                gaps: unresolved.slice(0, 100).map(r => ({ kind: 'run-' + r.status, name: r.title || r.id })),
+                attachments: [], health: {} }));
+        } catch (e) { /* best-effort */ }
+    }
     async function saveRun(run) {
         const now = new Date().toISOString();
         const record = {
@@ -593,6 +610,7 @@
 
     window.WorkbenchDB = {
         initDB,
+        publishMetricsSummary,
         generateId,
         // Experiments
         getAllExperiments,
