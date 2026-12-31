@@ -666,6 +666,7 @@
         clearForgeAssets() { return clearStore('forge_assets'); },
         // Generic / Admin
         getAll(storeName) { return getAll(storeName); },
+        getOne(storeName, key) { return getOne(storeName, key); },
         putOne(storeName, value) { return putOne(storeName, value); },
         // Backup
         exportBackup,
